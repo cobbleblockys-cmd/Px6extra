@@ -1,0 +1,13 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: emscripten/emsdk
+    steps:
+      - uses: actions/checkout@v5
+      - run: emcc px6.cpp -O3 -flto --no-entry -sSTANDALONE_WASM -sINITIAL_MEMORY=33554432 -o px6.wasm
+      - uses: actions/upload-artifact@v6
+        with:
+          name: px6
+          path: px6.wasm
